@@ -15,8 +15,8 @@ class LocalizationService extends ChangeNotifier {
   Locale get currentLocale => _currentLocale;
   Locale get locale => _currentLocale;
   bool get isLoading => _isLoading;
-  bool isTurkish => _currentLocale.languageCode == 'tr';
-  bool isEnglish => _currentLocale.languageCode == 'en';
+  bool get isTurkish => _currentLocale.languageCode == 'tr';
+  bool get isEnglish => _currentLocale.languageCode == 'en';
 
   LocalizationService() {
     _loadSavedLocale();

@@ -276,7 +276,7 @@ class AppTheme {
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.primaryBlue.withValues(alpha: 0.3);
+            return AppColors.primaryBlue.withOpacity(0.3);
           }
           return AppColors.panelLight;
         }),

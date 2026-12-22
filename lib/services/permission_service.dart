@@ -33,7 +33,7 @@ class PermissionService extends ChangeNotifier {
     _states[PermissionCategory.installationAccess] =
         await _checkInstallUnknownApps();
     _states[PermissionCategory.notificationAccess] =
-        await _checkPermission(Permission.notifications);
+        await _checkPermission(Permission.notification);
     notifyListeners();
   }
 
@@ -47,7 +47,7 @@ class PermissionService extends ChangeNotifier {
         permission = Permission.manageExternalStorage;
         break;
       case PermissionCategory.notificationAccess:
-        permission = Permission.notifications;
+        permission = Permission.notification;
         break;
       case PermissionCategory.installationAccess:
         final granted = await _requestInstallUnknownApps();
@@ -66,7 +66,7 @@ class PermissionService extends ChangeNotifier {
     return state == PermissionState.granted;
   }
 
-  void openAppSettings() {
+  void openSettings() {
     openAppSettings();
   }
 
@@ -75,13 +75,13 @@ class PermissionService extends ChangeNotifier {
     return _mapStatus(status);
   }
 
-  Future<bool> _checkInstallUnknownApps() async {
+  Future<PermissionState> _checkInstallUnknownApps() async {
     // On Android 8+, this is a special permission that can't be checked directly
     // We assume it's granted if we're running on Android
     if (defaultTargetPlatform == TargetPlatform.android) {
-      return true; // Simplified for v0.1.0
+      return PermissionState.granted; // Simplified for v0.1.0
     }
-    return false;
+    return PermissionState.notGranted;
   }
 
   Future<bool> _requestInstallUnknownApps() async {

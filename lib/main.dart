@@ -43,7 +43,10 @@ class OfflineLabApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => TaskService()..loadState()),
         ChangeNotifierProvider(create: (_) => LogService()),
         ChangeNotifierProvider(create: (_) => ProjectService()..loadState()),
-        ChangeNotifierProvider(create: (_) => BuildService()),
+        ChangeNotifierProvider(create: (ctx) => BuildService(
+          ctx.read<ProjectService>(),
+          ctx.read<StorageService>(),
+        )),
       ],
       child: Consumer<LocalizationService>(
         builder: (context, localizationService, _) {
